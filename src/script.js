@@ -28,7 +28,7 @@ const translations = {
     nl_btn: "ΕΓΓΡΑΦΗ",
     nl_terms_text: "Αποδέχομαι την ",
     nl_terms_link: "Πολιτική Απορρήτου",
-    nl_success: "Σε ευχαριστούμε για την εγγραφή σου! Παρακαλώ έλεγξε το email σου για να επιβεβαιώσεις την εγγραφή σου.",
+    nl_success: "Σε ευχαριστούμε για την εγγραφή σου!",
     //policy//
     policy_nav_back: "ΠΙΣΩ ΣΤΗΝ ΑΡΧΙΚΗ",
     policy_title: "Πολιτική Απορρήτου & Προστασίας Προσωπικών Δεδομένων",
@@ -89,7 +89,7 @@ const translations = {
     nl_btn: "SUBSCRIBE",
     nl_terms_text: "I agree to the ",
     nl_terms_link: "Privacy Policy",
-    nl_success: "Thank you for subscribing! Please check your email to confirm your subscription.",
+    nl_success: "Thank you for subscribing!",
     //policy//
     policy_nav_back: "BACK TO HOME",
     policy_title: "Privacy Policy & Personal Data Protection",
