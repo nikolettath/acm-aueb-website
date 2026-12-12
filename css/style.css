@@ -381,7 +381,7 @@ section, #navbar .nav-inner, .hero-layout, .footer-inner {max-width: 1200px; mar
   
   /* footer, join, newsletter */
   .join-section, .footer-inner, .footer-brand, .newsletter-form {flex-direction: column;align-items: center;text-align: center; }
-  .newsletter-form input, .newsletter-form button {width: 100%; max-width: 100%;}
+  .newsletter-form input[type="email"], .newsletter-form button {width: 100%; max-width: 100%;}
   
   /* hero */
   .hero-layout {flex-direction: column; text-align: center; gap: 2.5rem;}
