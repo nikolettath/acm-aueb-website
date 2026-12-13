@@ -2,7 +2,6 @@
 const translations = {
   el: {
     nav_about: "ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ",
-    nav_events: "ΧΡΟΝΟΛΟΓΙΟ",
     nav_actions: "ΔΡΑΣΕΙΣ",
     nav_contact: "ΕΠΙΚΟΙΝΩΝΙΑ",
     nav_join: "ΓΙΝΕ ΜΕΛΟΣ",
@@ -14,8 +13,6 @@ const translations = {
     about_p3: "Αν είσαι φοιτητ@ στο ΟΠΑ και αγαπάς την Πληροφορική και την Τεχνολογία, γίνε μέλος της νέας, ενεργής κοινότητας και ακολούθησέ μας στο ταξίδι καινοτομίας και γνώσης.",
     about_p4: "Για περισσότερες πληροφορίες σχετικά με την ACM πάτα ",
     about_link: "εδώ",
-    events_label: "History & Commits",
-    events_title: "What's been <span class='accent glow-text'>happening.</span>",
     actions_label: "ΟΙ ΕΠΕΡΧΟΜΕΝΕΣ ΔΡΑΣΕΙΣ ΤΗΣ ΟΜΑΔΑΣ ΜΑΣ",
     actions_title: "ΟΙ <span class='accent glow-text'>ΔΡΑΣΕΙΣ</span> ΜΑΣ",
     card_grcpc: "Συνεργαστήκαμε με όλα τα παραρτήματα της ACM στην Ελλάδα για τη διοργάνωση του Πανελληνικού Διαγωνισμού Προγραμματισμού για Φοιτητές 2026 (GRCPC), συγκεντρώνοντας εξαιρετικές ομάδες φοιτητών που κλήθηκαν να αντιμετωπίσουν σύνθετες αλγοριθμικές προκλήσεις.",
@@ -66,7 +63,6 @@ const translations = {
   },
   en: {
     nav_about: "ABOUT US",
-    nav_events: "EVENTS",
     nav_actions: "ACTIONS",
     nav_contact: "CONTACT",
     nav_join: "JOIN US",
@@ -78,8 +74,6 @@ const translations = {
     about_p3: "If you are a student at AUEB and love Computer Science and Technology, become a member of our new, active community and follow us on our journey of innovation and knowledge.",
     about_p4: "For more information about ACM, click ",
     about_link: "here",
-    events_label: "History & Commits",
-    events_title: "What's been <span class='accent glow-text'>happening.</span>",
     actions_label: "Our Upcoming Events",
     actions_title: "<span class='accent glow-text'>OUR ACTIONS</span>",
     card_grcpc: "We collaborated with all ACM chapters across Greece to organize the 2026 Greek Collegiate Programming Contest (GRCPC), bringing together outstanding student teams to tackle complex algorithmic challenges.",
@@ -135,8 +129,7 @@ let currentLang = localStorage.getItem('acm_lang') || 'el';
 // --- MAIN INIT ---
 document.addEventListener("DOMContentLoaded", () => {
   initLanguageSwitcher();
-  initNavigation();
-  initTimeline();     
+  initNavigation();   
   initStackedCards(); 
   initScrollReveal(); 
 });
@@ -166,12 +159,6 @@ function initLanguageSwitcher() {
     langBtns.forEach(btn => {
       btn.textContent = lang === 'el' ? 'EN' : 'EL';
     });
-
-    // Ανανέωση του Timeline επειδή φτιάχνεται δυναμικά
-    initTimeline();
-
-    //Τρέχουμε ξανά τα animations για να εμφανιστούν τα νέα στοιχεία του Timeline
-    initScrollReveal();
   }
 
   // Αρχική εφαρμογή γλώσσας
@@ -244,48 +231,6 @@ function initScrollReveal() {
   }, { threshold: 0.1 });
 
   revealElements.forEach((el) => revealObserver.observe(el));
-}
-
-// --- TIMELINE ---
-function initTimeline() {
-  const eventsEL = [
-    { date: 'Νοέμβριος 2025', cmd: 'Chapter Re-Chartered', title: 'ACM Chapter Renewal', desc: 'H επανίδρυση του ACM AUEB Student Chapter, μετα απο 10 χρόνια που ήταν ανενεργό.' },
-    { date: 'Μάιος 2026', cmd: 'Our First Event', title: 'Hack The Job Market', desc: 'Ένα διαδραστικό panel για τις προκλήσεις της αγοράς εργασίας και tips για τα βήματα μετά το πτυχίο, από επαγγελματίες του κλάδου της Πληροφορικής!' },
-    { date: 'Οκτώβριος 2026', cmd: 'GRCPC 2026', title: 'GRCPC HOSTED AT AUEB', desc: 'Συνεργαστήκαμε με όλα τα παραρτήματα της ACM στην Ελλάδα για τη διοργάνωση του Πανελληνικού Διαγωνισμού Προγραμματισμού για Φοιτητές 2026 (GRCPC), συγκεντρώνοντας εξαιρετικές ομάδες φοιτητών που κλήθηκαν να αντιμετωπίσουν σύνθετες αλγοριθμικές προκλήσεις.' }
-  ];
-
-  const eventsEN = [
-    { date: 'November 2025', cmd: 'Chapter Re-Chartered', title: 'ACM Chapter Renewal', desc: 'The re-establishment of the ACM AUEB Student Chapter, after 10 years of inactivity.' },
-    { date: 'May 2026', cmd: 'Our First Event', title: 'Hack The Job Market', desc: 'An interactive panel discussing the challenges of the job market and providing tips for post-graduation steps, featuring IT industry professionals!' },
-    { date: 'October 2026', cmd: 'GRCPC 2026', title: 'GRCPC HOSTED AT AUEB', desc: 'We partnered with all ACM chapters across Greece to host the Panhellenic 2026 Greek Collegiate Programming Contest (GRCPC), bringing together brilliant student teams to tackle complex algorithmic challenges.' }
-  ];
-
-  const events = currentLang === 'en' ? eventsEN : eventsEL;
-  const container = document.getElementById('timeline-events');
-  if (!container) return; 
-
-  container.innerHTML = ''; 
-
-  events.forEach((event, index) => {
-    const el = document.createElement('article');
-    el.className = `timeline-event reveal ${index === 0 ? 'active' : ''}`;
-    el.innerHTML = `
-      <div class="timeline-node"></div>
-      <div class="event-content">
-        <div class="event-date">${event.date}</div>
-        <div class="command-box">
-          <span class="command-text">git commit -m "${event.cmd}"</span>
-          <div class="command-status">
-            <span class="status-check">✓</span>
-            <span class="status-tag">[PUSH OK]</span>
-          </div>
-        </div>
-        <h1 class="event-title">${event.title}</h1>
-        <p class="event-description">${event.desc}</p>
-      </div>
-    `;
-    container.appendChild(el);
-  });
 }
 
 // --- STACKED CARDS ---

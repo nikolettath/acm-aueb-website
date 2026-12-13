@@ -139,30 +139,6 @@ section, #navbar .nav-inner, .hero-layout, .footer-inner {max-width: 1200px; mar
 .accent-link { color: var(--text-dim); font-weight: 800; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(255,255,255,0.3); transition: var(--transition); }
 .accent-link:hover { color:var(--text-primary); text-decoration-color:var(--text-primary); }
 
-/* Terminal Timeline*/
-.git-log-container { position: relative; padding: 2rem 0; max-width: 1000px; margin: 0 auto; }
-.timeline-spine {position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background-color: rgba(var(--rgb-acm-coral), 0.2);transform: translateX(-50%); z-index: 1; }
-.timeline-event { position: relative; display: flex; margin-bottom: 5rem; width: 100%; }
-.timeline-event .event-content { width: calc(50% - 50px); }
-
-.timeline-event .timeline-node { 
-  position: absolute; left: 50%; top: 0; width: 20px; height: 20px; 
-  border: 3px solid var(--color-acm-red); border-radius: 50%; 
-  background-color: var(--color-space-black); z-index: 2; 
-  transition: var(--transition); transform: translateX(-50%); 
-}
-.timeline-event.active .timeline-node { background-color: var(--text-primary); border-color: var(--text-primary); box-shadow: 0 0 15px rgba(var(--rgb-acm-coral), 0.6); }
-
-/* left/right alternation */
-.timeline-event:nth-child(odd) { justify-content: flex-end; }
-.timeline-event:nth-child(even) { justify-content: flex-start; text-align: right; }
-.timeline-event:nth-child(even) .command-box { flex-direction: row-reverse; }
-
-/* timeline typography */
-.event-date { font-family: var(--font-mono); color:var(--text-primary); font-weight: 700; margin-bottom: 0.8rem; font-size: 1rem; }
-.event-title { font-size: 1.5rem; color: var(--text-primary); margin: 1.5rem 0 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
-.event-description { color: var(--text-dim); line-height: 1.6; font-size: 0.95rem; }
-
 /* command box */
 .command-box { 
   background: rgba(20, 20, 20, 0.85); backdrop-filter: blur(8px);
@@ -315,11 +291,4 @@ section, #navbar .nav-inner, .hero-layout, .footer-inner {max-width: 1200px; mar
   .next-btn {right: 0;} 
   .card-left {transform: translateX(-40%) scale(0.8) rotateY(0); }
   .card-right {transform: translateX(40%) scale(0.8) rotateY(0); }
-
-  /* timeline */
-  .timeline-spine { left: 20px; transform: none; }
-  .timeline-event .timeline-node { left: 20px; transform: translateX(-50%); }
-  .timeline-event:nth-child(odd), .timeline-event:nth-child(even) { justify-content: flex-end; text-align: left; }
-  .timeline-event .event-content { width: calc(100% - 50px); }
-  .timeline-event:nth-child(even) .command-box { flex-direction: row; }
 }
