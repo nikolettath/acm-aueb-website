@@ -139,6 +139,41 @@ section, #navbar .nav-inner, .hero-layout, .footer-inner {max-width: 1200px; mar
 .accent-link { color: var(--text-dim); font-weight: 800; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: rgba(255,255,255,0.3); transition: var(--transition); }
 .accent-link:hover { color:var(--text-primary); text-decoration-color:var(--text-primary); }
 
+/* About Terminal */
+.terminal {
+  max-width: 100%; margin: 0 auto;
+  background: rgba(20, 20, 20, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle); border-radius: 12px; overflow: hidden;
+  box-shadow: 0 20px 60px -20px rgba(var(--rgb-acm-coral), 0.25);
+}
+.terminal-bar { display: flex; align-items: center; gap: 8px; padding: 0.75rem 1rem; background: rgba(255,255,255,0.04); border-bottom: 1px solid var(--surface-glass); }
+.dot { width: 12px; height: 12px; border-radius: 50%; }
+.dot-red { background: #ff5f57; } .dot-yellow { background: #febc2e; } .dot-green { background: #28c840; }
+.terminal-title { margin: 0 auto; transform: translateX(-30px); font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+.terminal-body { padding: 2rem 2.5rem; }
+.terminal-prompt { font-size: 0.9rem; color: #d1d5db; margin-bottom: 1.2rem; }
+.prompt-user { color: #10b981; font-weight: 700; }
+.prompt-path { color: var(--color-acm-coral); }
+.terminal-body h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.5rem; }
+
+/* terminal blocks */
+.term-block { margin-bottom: 1.8rem; }
+.term-block .terminal-prompt { margin-bottom: 0.6rem; }
+.term-output { color: var(--text-dim); font-size: 1.02rem; line-height: 1.7; font-weight: 300; }
+.term-output a { color: var(--color-acm-coral); }
+
+.term-list { list-style: none; display: grid; gap: 0.7rem; padding-left: 0; }
+.term-list li { display: grid; grid-template-columns: 150px 1fr; gap: 1rem; align-items: baseline; color: var(--text-dim); font-weight: 300; }
+.term-folder { color: var(--color-acm-coral); font-weight: 700; font-size: 0.9rem; }
+
+.term-option { display: grid; grid-template-columns: 150px 1fr; gap: 1rem; margin-bottom: 1rem; }
+.term-flag { color: #10b981; font-size: 0.9rem; font-weight: 700; }
+.term-link { display: inline-block; margin: 0.4rem 1.2rem 0 0; font-size: 0.85rem; font-weight: 700; color: var(--text-primary); border-bottom: 1px solid rgba(var(--rgb-acm-coral), 0.5); transition: color 0.3s, border-color 0.3s; }
+.term-link:hover { color: var(--color-acm-coral); border-color: var(--color-acm-coral); }
+
+.cursor { display: inline-block; width: 9px; height: 1.1em; background: #d1d5db; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
 /* command box */
 .command-box { 
   background: rgba(20, 20, 20, 0.85); backdrop-filter: blur(8px);
@@ -244,7 +279,7 @@ section, #navbar .nav-inner, .hero-layout, .footer-inner {max-width: 1200px; mar
 .agree-terms {font-size: 0.8rem;margin-top: 15px;opacity: 0.7;}
 
 /* footer */
-.glass-footer { background: rgba(139, 0, 0, 0.15); backdrop-filter: blur(20px); border-top: 1px solid var(--border-subtle); padding: 4rem 2rem 2rem; margin-top: 4rem;-webkit-backdrop-filter: blur(20px); }
+.glass-footer { background: rgba(20, 20, 20, 0.85); backdrop-filter: blur(20px); border-top: 1px solid var(--border-subtle); padding: 4rem 2rem 2rem; margin-top: 4rem;-webkit-backdrop-filter: blur(20px); }
 .footer-inner {display: flex; justify-content: space-around; flex-wrap: wrap; gap: 3rem; margin-bottom: 4rem; }
 .footer-brand { display: flex; align-items: center; gap: 2rem; max-width: 400px; }
 .footer-brand img { width: 80px; height: 80px; object-fit: contain; }
@@ -291,4 +326,9 @@ section, #navbar .nav-inner, .hero-layout, .footer-inner {max-width: 1200px; mar
   .next-btn {right: 0;} 
   .card-left {transform: translateX(-40%) scale(0.8) rotateY(0); }
   .card-right {transform: translateX(40%) scale(0.8) rotateY(0); }
+
+    /* about terminal */
+  .terminal-body { padding: 1.5rem 1.2rem; }
+  .terminal-title { display: none; }
+  .term-list li, .term-option { grid-template-columns: 1fr; gap: 0.3rem; }
 }

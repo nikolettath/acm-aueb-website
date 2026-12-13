@@ -79,40 +79,55 @@
       </div>
     </section>
 
-    <section id="about">
-      <div class="glass-card reveal relative-container">
-        <div class="orb orb-red"></div>
-        <div class="orb orb-white"></div>
-        <div class="card-content">
-          <h2 class="text-center" data-i18n="about_h2">ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ</h2>
-          <div class="about-text">
-            <p data-i18n="about_p1">
-              Είμαστε το επίσημο φοιτητικό Chapter του Association for Computing
-              Machinery στο Οικονομικό Πανεπιστήμιο Αθηνών!
-            </p>
-            <p data-i18n="about_p2">
-              Σκοπός μας είναι η δημιουργία ενός δυναμικού περιβάλλοντος
-              ανταλλαγής γνώσης και συνεργασίας, μέσα από τεχνολογικές δράσεις,
-              βιωματικά εργαστήρια και ουσιαστική δικτύωση, με στόχο την
-              ανάδειξη της καινοτομίας.
-            </p>
-            <p data-i18n="about_p3">
-              Αν είσαι φοιτητ@ στο ΟΠΑ και αγαπάς την Πληροφορική και την
-              Τεχνολογία, γίνε μέλος της νέας, ενεργής κοινότητας και ακολούθησέ
-              μας στο ταξίδι καινοτομίας και γνώσης.
-            </p>
-            <p class="pt-2">
-              <span data-i18n="about_p4"
-                >Για περισσότερες πληροφορίες σχετικά με την ACM πάτα </span
-              ><a
-                href="https://www.acm.org/"
-                target="_blank"
-                class="accent-link"
-                data-i18n="about_link"
-                >εδώ</a
-              >.
-            </p>
+        <section id="about">
+      <div class="terminal reveal">
+        <div class="terminal-bar">
+          <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+          <span class="terminal-title font-mono">~/acm-aueb/about.md</span>
+        </div>
+        <div class="terminal-body">
+          <h2 data-i18n="about_h2">ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ</h2>
+
+          <div class="term-block">
+            <p class="terminal-prompt font-mono"><span class="prompt-user">acm@aueb</span>:<span class="prompt-path">~</span>$ whoami</p>
+            <p class="term-output" data-i18n="about_whoami"></p>
           </div>
+
+          <div class="term-block">
+            <p class="terminal-prompt font-mono"><span class="prompt-user">acm@aueb</span>:<span class="prompt-path">~</span>$ cat mission.txt</p>
+            <p class="term-output" data-i18n="about_mission"></p>
+          </div>
+
+          <div class="term-block">
+            <p class="terminal-prompt font-mono"><span class="prompt-user">acm@aueb</span>:<span class="prompt-path">~</span>$ ls what-we-do/</p>
+            <ul class="term-list">
+              <li><span class="term-folder font-mono">workshops/</span><span data-i18n="about_ls_workshops"></span></li>
+              <li><span class="term-folder font-mono">panels/</span><span data-i18n="about_ls_panels"></span></li>
+              <li><span class="term-folder font-mono">competitions/</span><span data-i18n="about_ls_competitions"></span></li>
+              <li><span class="term-folder font-mono">networking/</span><span data-i18n="about_ls_networking"></span></li>
+            </ul>
+          </div>
+
+          <div class="term-block">
+            <p class="terminal-prompt font-mono"><span class="prompt-user">acm@aueb</span>:<span class="prompt-path">~</span>$ ./join.sh</p>
+            <div class="term-option">
+              <span class="term-flag font-mono">--member</span>
+              <div>
+                <p class="term-output" data-i18n="about_join_member"></p>
+                <a href="#join" class="term-link font-mono" data-i18n="about_join_member_cta"></a>
+              </div>
+            </div>
+            <div class="term-option">
+              <span class="term-flag font-mono">--stay-updated</span>
+              <div>
+                <p class="term-output" data-i18n="about_join_follow"></p>
+                <a href="https://discord.gg/drk87vtrsy" target="_blank" rel="noopener" class="term-link font-mono">→ Discord</a>
+                <a href="#newsletter" class="term-link font-mono">→ Newsletter</a>
+              </div>
+            </div>
+          </div>
+
+          <p class="terminal-prompt font-mono"><span class="prompt-user">acm@aueb</span>:<span class="prompt-path">~</span>$ <span class="cursor"></span></p>
         </div>
       </div>
     </section>
@@ -429,7 +444,7 @@
             LinkedIn
           </a>
           <a
-            href="https://discord.gg/B966SG9Pnj"
+            href="https://discord.gg/drk87vtrsy"
             target="_blank"
             class="social-link"
           >

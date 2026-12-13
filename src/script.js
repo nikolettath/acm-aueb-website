@@ -8,11 +8,15 @@ const translations = {
     hero_title: "ACM AUEB Student Chapter",
     hero_sub: "Dream it. Code it. Shape it.",
     about_h2: "ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ",
-    about_p1: "Είμαστε το επίσημο φοιτητικό Chapter του Association for Computing Machinery στο Οικονομικό Πανεπιστήμιο Αθηνών!",
-    about_p2: "Σκοπός μας είναι η δημιουργία ενός δυναμικού περιβάλλοντος ανταλλαγής γνώσης και συνεργασίας, μέσα από τεχνολογικές δράσεις, βιωματικά εργαστήρια και ουσιαστική δικτύωση, με στόχο την ανάδειξη της καινοτομίας.",
-    about_p3: "Αν είσαι φοιτητ@ στο ΟΠΑ και αγαπάς την Πληροφορική και την Τεχνολογία, γίνε μέλος της νέας, ενεργής κοινότητας και ακολούθησέ μας στο ταξίδι καινοτομίας και γνώσης.",
-    about_p4: "Για περισσότερες πληροφορίες σχετικά με την ACM πάτα ",
-    about_link: "εδώ",
+    about_whoami: "Είμαστε το ACM AUEB Student Chapter, το επίσημο φοιτητικό παράρτημα του Association for Computing Machinery (<a href='https://www.acm.org/' target='_blank' class='accent-link'>ACM</a>), της μεγαλύτερης διεθνούς κοινότητας Πληροφορικής, στο Οικονομικό Πανεπιστήμιο Αθηνών. Τον Νοέμβριο του 2025, μετά από 10 χρόνια αδράνειας, μια νέα ομάδα φοιτητών επανίδρυσε το Chapter, με στόχο να γίνει ξανά σημείο αναφοράς για την τεχνολογία στο ΟΠΑ.",
+    about_mission: "Θέλουμε να δημιουργήσουμε ένα δυναμικό περιβάλλον όπου η γνώση μοιράζεται, οι ιδέες γίνονται πράξη και οι φοιτητές έρχονται σε επαφή με τον κόσμο της τεχνολογίας πέρα από τις αίθουσες. Πιστεύουμε ότι η καινοτομία γεννιέται εκεί όπου συναντιούνται η περιέργεια, η συνεργασία και η εμπειρία.",
+    about_ls_workshops: "Βιωματικά εργαστήρια όπου μαθαίνεις κάνοντας, σε θέματα όπως η κυβερνοασφάλεια, η μηχανική λογισμικού και η τεχνητή νοημοσύνη.",
+    about_ls_panels: "Συζητήσεις με επαγγελματίες του κλάδου για την αγορά εργασίας και τα βήματα μετά το πτυχίο.",
+    about_ls_competitions: "Προγραμματιστικοί διαγωνισμοί όπως ο GRCPC, για να δοκιμάσεις τις δυνάμεις σου.",
+    about_ls_networking: "Γνωριμίες με φοιτητές, με τα chapters της ACM σε όλη την Ελλάδα και με ανθρώπους της αγοράς.",
+    about_join_member: "Θες να μπεις στην ομάδα; Τα μέλη οργανώνουν τις δράσεις, προτείνουν ιδέες για workshops και δίνουν ζωή στο Chapter.",
+    about_join_member_cta: "→ Κάνε αίτηση μέλους",
+    about_join_follow: "Θες απλώς να μαθαίνεις τα νέα; Μπες στον Discord server μας ή γράψου στο newsletter για να μη χάνεις καμία δράση.",
     actions_label: "ΟΙ ΕΠΕΡΧΟΜΕΝΕΣ ΔΡΑΣΕΙΣ ΤΗΣ ΟΜΑΔΑΣ ΜΑΣ",
     actions_title: "ΟΙ <span class='accent glow-text'>ΔΡΑΣΕΙΣ</span> ΜΑΣ",
     card_grcpc: "Συνεργαστήκαμε με όλα τα παραρτήματα της ACM στην Ελλάδα για τη διοργάνωση του Πανελληνικού Διαγωνισμού Προγραμματισμού για Φοιτητές 2026 (GRCPC), συγκεντρώνοντας εξαιρετικές ομάδες φοιτητών που κλήθηκαν να αντιμετωπίσουν σύνθετες αλγοριθμικές προκλήσεις.",
@@ -69,11 +73,15 @@ const translations = {
     hero_title: "ACM AUEB Student Chapter",
     hero_sub: "Dream it. Code it. Shape it.",
     about_h2: "ABOUT US",
-    about_p1: "We are the official Student Chapter of the Association for Computing Machinery at the Athens University of Economics and Business!",
-    about_p2: "Our goal is to create a dynamic environment for knowledge exchange and collaboration, through technological initiatives, hands-on workshops, and meaningful networking, with the aim of showcasing innovation.",
-    about_p3: "If you are a student at AUEB and love Computer Science and Technology, become a member of our new, active community and follow us on our journey of innovation and knowledge.",
-    about_p4: "For more information about ACM, click ",
-    about_link: "here",
+    about_whoami: "We are the ACM AUEB Student Chapter, the official student chapter of the Association for Computing Machinery (<a href='https://www.acm.org/' target='_blank' class='accent-link'>ACM</a>), the world's largest computing community, at the Athens University of Economics and Business. In November 2025, after 10 years of inactivity, a new team of students re-established the chapter, aiming to make it a point of reference for technology at AUEB once again.",
+    about_mission: "We want to build a dynamic environment where knowledge is shared, ideas turn into action, and students connect with the world of technology beyond the classroom. We believe innovation happens where curiosity, collaboration and hands-on experience meet.",
+    about_ls_workshops: "Hands-on sessions where you learn by doing, on topics like cybersecurity, software engineering, and artificial intelligence.",
+    about_ls_panels: "Conversations with industry professionals about the job market and life after graduation.",
+    about_ls_competitions: "Programming contests like GRCPC, where you can put your skills to the test.",
+    about_ls_networking: "Meet fellow students, ACM chapters across Greece, and people from the industry.",
+    about_join_member: "Want to be part of the team? Members plan our events, pitch workshop ideas and keep the chapter running.",
+    about_join_member_cta: "→ Apply for membership",
+    about_join_follow: "Just want to stay in the loop? Join our Discord server or subscribe to the newsletter so you never miss an event.",
     actions_label: "Our Upcoming Events",
     actions_title: "<span class='accent glow-text'>OUR ACTIONS</span>",
     card_grcpc: "We collaborated with all ACM chapters across Greece to organize the 2026 Greek Collegiate Programming Contest (GRCPC), bringing together outstanding student teams to tackle complex algorithmic challenges.",
@@ -228,7 +236,7 @@ function initScrollReveal() {
         observer.unobserve(entry.target); 
       }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.1, rootMargin: "0px 0px -15% 0px" });
 
   revealElements.forEach((el) => revealObserver.observe(el));
 }
