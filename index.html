@@ -323,78 +323,51 @@
     <footer id="contact" class="glass-footer">
       <div class="footer-inner">
         <div class="footer-brand">
-          <section id="newsletter" class="newsletter-section">
-            <div>
-              <h3 data-i18n="nl_h3">Εγγραφή στο Newsletter</h3>
-              <script>
-                var submitted = false;
-              </script>
-              <iframe
-                name="hidden_iframe"
-                id="hidden_iframe"
-                style="display: none"
-                onload="
-                  if (submitted) {
-                    document.getElementById('success-msg').style.display =
-                      'block';
-                    document.getElementById('nl-form').style.display = 'none';
-                  }
-                "
-              ></iframe>
+                  <section id="newsletter" class="newsletter-section">
+          <h3 data-i18n="nl_h3">Εγγραφή στο Newsletter</h3>
 
-              <form
-                id="nl-form"
-                action="https://4b8c83bb.sibforms.com/serve/MUIFAATotrRaJCFavqS6XqP3n-_6Sk642d76dnk7qIrMKU01aysIPyx5xMXU5SemENSPT0MvqwWGqlfEmxzEhp40S19kbBiGEvGRHnF27vDCREMDCGFnAOqU4UVEuqBLBK7QqHEARd8QT1AgMwaLrAZuIZIporkLuOsPLhqZloX9iMQTkvLuzR1_5a8N8hqQ4O98H6uj3n5oezmzuQ=="
-                method="POST"
-                target="hidden_iframe"
-                onsubmit="submitted = true"
-              >
-                <div class="newsletter-form">
-                  <input
-                    type="email"
-                    name="EMAIL"
-                    placeholder="Email Address"
-                    data-i18n="nl_placeholder"
-                    pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
-                    required
-                  />
-                  <button type="submit" class="glow-button" data-i18n="nl_btn">
-                    ΕΓΓΡΑΦΗ
-                  </button>
-                </div>
-
-                <p class="agree-terms" id="nl-terms">
-                  <input type="checkbox" name="subscribe" required />
-                  <span data-i18n="nl_terms_text">Αποδέχομαι την </span
-                  ><a
-                    href="policy.html"
-                    target="_blank"
-                    style="
-                      text-decoration: underline;
-                      color: var(--text-primary);
-                      font-weight: bold;
-                    "
-                    data-i18n="nl_terms_link"
-                    >Πολιτική Απορρήτου</a
-                  >
-                </p>
-              </form>
-
-              <p
-                id="success-msg"
-                style="
-                  display: none;
-                  color: #4598ec;
-                  font-weight: bold;
-                  margin-top: 15px;
-                "
-                data-i18n="nl_success"
-              >
-                Σε ευχαριστούμε για την εγγραφή σου! Παρακαλώ έλεγξε το email
-                σου για να επιβεβαιώσεις την εγγραφή σου.
-              </p>
+          <form
+            id="newsletter-form"
+            class="newsletter-form"
+            method="POST"
+            action="https://4b8c83bb.sibforms.com/serve/MUIFAATotrRaJCFavqS6XqP3n-_6Sk642d76dnk7qIrMKU01aysIPyx5xMXU5SemENSPT0MvqwWGqlfEmxzEhp40S19kbBiGEvGRHnF27vDCREMDCGFnAOqU4UVEuqBLBK7QqHEARd8QT1AgMwaLrAZuIZIporkLuOsPLhqZloX9iMQTkvLuzR1_5a8N8hqQ4O98H6uj3n5oezmzuQ=="
+          >
+            <div class="newsletter-row">
+              <input
+                type="email"
+                name="EMAIL"
+                placeholder="Email Address"
+                data-i18n="nl_placeholder"
+                autocomplete="email"
+                required
+              />
+              <button type="submit" class="glow-button" data-i18n="nl_btn">
+                ΕΓΓΡΑΦΗ
+              </button>
             </div>
-          </section>
+
+            <label class="consent-label">
+              <input type="checkbox" name="PRIVACYPOLICY" value="1" required />
+              <span class="agree-terms">
+                <span data-i18n="nl_terms_text">Αποδέχομαι την</span>
+                <a href="policy.html" target="_blank" class="terms-link" data-i18n="nl_terms_link">
+                  Πολιτική Απορρήτου
+                </a>
+              </span>
+            </label>
+
+            <!-- Required Brevo hidden fields -->
+            <input type="text" name="email_address_check" value="" style="display:none;" />
+            <input type="hidden" name="locale" value="el" />
+
+            <p id="nl-success" class="nl-msg nl-success" data-i18n="nl_success" hidden>
+              Σε ευχαριστούμε για την εγγραφή σου!
+            </p>
+            <p id="nl-error" class="nl-msg nl-error" data-i18n="nl_error" hidden>
+              Η εγγραφή απέτυχε. Παρακαλώ δοκίμασε ξανά.
+            </p>
+          </form>
+        </section>
         </div>
 
         <div class="footer-social font-mono">
@@ -493,3 +466,4 @@
     <script src="src/script.js" defer></script>
   </body>
 </html>
+

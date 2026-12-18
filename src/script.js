@@ -31,7 +31,8 @@ const translations = {
     nl_btn: "ΕΓΓΡΑΦΗ",
     nl_terms_text: "Αποδέχομαι την ",
     nl_terms_link: "Πολιτική Απορρήτου",
-    nl_success: "Σε ευχαριστούμε για την εγγραφή σου! Παρακαλώ έλεγξε το email σου για να επιβεβαιώσεις την εγγραφή σου.",
+    nl_success: "Σε ευχαριστούμε για την εγγραφή σου! Θα λαμβάνεις τα νέα μας στο inbox σου.",
+    nl_error: "Η εγγραφή απέτυχε. Παρακαλώ δοκίμασε ξανά.",      
     //policy//
     policy_nav_back: "ΠΙΣΩ ΣΤΗΝ ΑΡΧΙΚΗ",
     policy_title: "Πολιτική Απορρήτου & Προστασίας Προσωπικών Δεδομένων",
@@ -95,7 +96,8 @@ const translations = {
     nl_btn: "SUBSCRIBE",
     nl_terms_text: "I agree to the ",
     nl_terms_link: "Privacy Policy",
-    nl_success: "Thank you for subscribing! Please check your email to confirm your subscription.",
+    nl_success: "Thank you for subscribing! You will receive our updates in your inbox.",
+    nl_error: "Subscription failed. Please try again.", 
     //policy//
     policy_nav_back: "BACK TO HOME",
     policy_title: "Privacy Policy & Personal Data Protection",
@@ -139,6 +141,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initTimeline();     
   initStackedCards(); 
   initScrollReveal(); 
+  initNewsletter();
 });
 
 // --- LANGUAGE SWITCHER LOGIC ---
@@ -340,4 +343,41 @@ function initStackedCards() {
     }, { passive: true });
   }
   updateCards(); 
+}
+
+function initNewsletter() {
+  const form = document.getElementById("newsletter-form");
+  if (!form) return;
+
+  const success = document.getElementById("nl-success");
+  const error = document.getElementById("nl-error");
+  const button = form.querySelector('button[type="submit"]');
+  const fields = form.querySelectorAll(".newsletter-row, .consent-label");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    success.hidden = true;
+    error.hidden = true;
+    button.disabled = true;
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new URLSearchParams(new FormData(form)),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.success) {
+        form.reset();
+        fields.forEach((el) => (el.hidden = true)); // hide inputs after success
+        success.hidden = false;
+      } else {
+        error.hidden = false;
+      }
+    } catch (err) {
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+    }
+  });
 }
